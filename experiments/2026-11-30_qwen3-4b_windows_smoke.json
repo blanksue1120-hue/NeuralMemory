@@ -1,0 +1,31 @@
+{
+  "python": "3.12.5",
+  "torch": "2.11.0+cu128",
+  "cuda_build": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "transformers": "4.57.6",
+  "host_ram_visible_gib": 31.616,
+  "cuda_bf16_matmul": 16.0,
+  "load_seconds": 2.857,
+  "parameter_count": 4022468096,
+  "base_frozen": true,
+  "all_parameters_on_gpu": true,
+  "hidden_layer_1_indexed": 18,
+  "hidden_shape": [
+    1,
+    27,
+    2560
+  ],
+  "hidden_dtype": "torch.bfloat16",
+  "input_tokens": 27,
+  "generated_tokens": 3,
+  "generation_seconds": 0.4,
+  "vram_peak_allocated_gib": 7.509,
+  "vram_peak_reserved_gib": 7.557,
+  "process_peak_working_set_gib": 4.646,
+  "answer": "12"
+}

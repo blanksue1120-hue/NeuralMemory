@@ -1,0 +1,12 @@
+.venv/
+.cache/
+models/
+tempdir/
+archive/conversation.json
+experiments/runs/
+__pycache__/
+*.pyc
+*.safetensors
+*.pt
+*.gguf
+.env
