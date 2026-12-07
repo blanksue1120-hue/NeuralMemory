@@ -2,7 +2,7 @@
 
 **2026-11-30 部署后复测（Asia/Shanghai）**。用户报告升级至 32 GB，Windows 实测可识别约 31.6 GiB 主存。D 盘独立环境已安装 Python 3.12 对应的 PyTorch 2.11.0+cu128、Transformers 4.57.6 和 Accelerate 1.12.0。RTX 5060 Ti 已通过 BF16 张量运算、Qwen3-4B 短输入推理和隐藏状态检查。[启动与恢复方法](DEPLOYMENT.md) · [原始实测](experiments/2026-11-30_qwen3-4b_windows_smoke.json)
 
-模型、虚拟环境和项目缓存均在 `D:\LLM_Workspace`。部署后实测 C 盘约余 20 GiB，D 盘约余 247 GiB。以下硬件表保留 2026-11-29 初审时的数值。WSL 作为需要 Linux 工具链时的后续教学路线。
+2026-12-05 迁移后，4B 的模型、虚拟环境和项目缓存均在 `D:\LLM_Workspace\Qwen3-4B`。部署后实测 C 盘约余 20 GiB，D 盘约余 247 GiB。以下硬件表保留 2026-11-29 初审时的数值。WSL 作为需要 Linux 工具链时的后续教学路线。
 
 ## 机器究竟有什么
 
@@ -34,7 +34,7 @@ Windows 足以学 tokenizer、写状态实验、读论文和做原生 PyTorch �
 
 | 命令 | 做什么 | 本机预期 |
 | --- | --- | --- |
-| `Get-Location` | 显示终端所在目录 | 在本项目打开时应是 D:\LLM_Workspace |
+| `Get-Location` | 显示终端所在目录 | 在本项目打开时应是 `D:\LLM_Workspace\Qwen3-4B` |
 | `Get-PSDrive C,D,E` | 看各卷使用量与余量 | 出现三个卷；空间可能随时间改变 |
 | `Get-CimInstance Win32_Processor` | 查看 CPU 名称 | Ryzen 5 9600X |
 | `Get-CimInstance Win32_PhysicalMemory` | 查看每条内存容量与配置速率 | 当前一条 16 GiB |
@@ -48,21 +48,21 @@ Windows 足以学 tokenizer、写状态实验、读论文和做原生 PyTorch �
 ## 课程二 · 第一次进入 Linux（后续有意启用时）
 
 1. **先选存放位置。** 发行版的 Linux 文件系统通常在一个会增长的虚拟磁盘里。优先规划 D 盘的独立目录（例如 D:\WSL\UbuntuResearch），同时保留安装时所需的 C 盘临时空间。在当前旧版帮助没有 --location 的情况下，先核对微软当时提供的 WSL 更新与无发行版安装选项。将启用 Windows 功能、可能重启和发行版安装拆开确认。更新后用 `wsl --help` 查看是否支持指定安装位置；若仍无此选项，采用微软的导入到指定目录流程。**不要把默认安装直接当成本机的第一步。** [安装与导入命令](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)
-2. **认识两套文件系统。** D:\LLM_Workspace 在 WSL 通常是 /mnt/d/LLM_Workspace，适合初期访问文档。Linux 的家目录 `~` 位于发行版文件系统。大量小文件的训练代码、依赖和数据处理临时文件宜放在该文件系统内；若虚拟磁盘已放 D，则家目录数据也由 D 承载。项目文档保留一个权威副本，实验回填到该目录。[微软文件系统说明](https://learn.microsoft.com/en-us/windows/wsl/filesystems)
+2. **认识两套文件系统。** `D:\LLM_Workspace\Qwen3-4B` 在 WSL 通常是 `/mnt/d/LLM_Workspace/Qwen3-4B`，适合初期访问文档。Linux 的家目录 `~` 位于发行版文件系统。大量小文件的训练代码、依赖和数据处理临时文件宜放在该文件系统内；若虚拟磁盘已放 D，则家目录数据也由 D 承载。项目文档保留一个权威副本，实验回填到该目录。[微软文件系统说明](https://learn.microsoft.com/en-us/windows/wsl/filesystems)
 3. **练习 → 看结果 → 退出。** 下表的 Linux 命令只在已经就绪的发行版里执行。初期用普通用户；遇到权限问题先读提示。软件包管理器管理发行版工具，venv 中的 pip 管理本项目的 Python 包，两者记录在不同清单。
 
 | 位置与命令 | 作用与预期 | 如何撤回 |
 | --- | --- | --- |
 | PowerShell：`wsl -d UbuntuResearch` | 打开指定发行版的 shell；名称按实际列表替换 | 在 Linux 输入 `exit` 返回 Windows |
 | Linux：`pwd`、`ls -la`、`whoami` | 分别显示当前路径、含隐藏文件与权限的清单、当前用户 | 只读，无需撤回 |
-| Linux：`cd /mnt/d/LLM_Workspace`，再 `ls` | 切到项目目录，预期看到 README.md | `cd -` 返回前一目录 |
+| Linux：`cd /mnt/d/LLM_Workspace/Qwen3-4B`，再 `ls` | 切到项目目录，预期看到 README.md | `cd -` 返回前一目录 |
 | Linux：`cat /etc/os-release`、`uname -r`、`df -h .` | 分别显示发行版、内核、当前目录所在卷的余量 | 只读，无需撤回 |
 | Linux：`apt-cache policy python3-venv` | Ubuntu 中查看隔离环境工具的安装/候选版本，识别包管理器输出 | 只读，无需撤回 |
 | Linux：`nvidia-smi` | 验证 GPU 从 Windows 映射至 WSL；PATH 未命中可查 `/usr/lib/wsl/lib/nvidia-smi` | 只读；异常时先查宿主驱动和 WSL 内核 |
 | Linux：`python3 -m venv ~/cognition-venv` | **未来的写操作**。在此前不存在的指定目录创建独立环境；预期有 bin/python | 退出后可保留；确认目录只含这个新环境再单独清理 |
 | Linux：`source ~/cognition-venv/bin/activate`，再 `python -m pip --version` | 仅当前 shell 改用该解释器；应显示环境内路径 | `deactivate` 或退出终端 |
 | Linux：`export HF_HOME=~/cognition-model-cache` | 设置本次会话的模型缓存根目录，在载入库前生效。先确认家目录所在虚拟磁盘放在目标盘 | 关闭该 shell 即恢复；已有下载文件独立保留 |
-| Windows 原生备选：`$env:HF_HOME = 'D:\LLM_Workspace\model-cache'` | 给当前 PowerShell 及随后启动的进程指定 D 盘缓存 | 关闭该终端。设置变量本身不会下载模型 |
+| Windows 原生备选：`$env:HF_HOME = 'D:\LLM_Workspace\Qwen3-4B\.cache\huggingface'` | 给当前 PowerShell 及随后启动的进程指定 D 盘缓存 | 关闭该终端。设置变量本身不会下载模型 |
 
 WSL 的 GPU 使用 Windows 宿主 NVIDIA 驱动映射。驱动、框架自带的 CUDA 运行库、用于编译的 CUDA Toolkit 分开记录；WSL 里重装 Linux 显卡驱动会破坏这条路径。首个实验先选官方兼容的 PyTorch 构建，确有编译自定义算子的需求时再配 Toolkit。[NVIDIA 的 WSL 指南](https://docs.nvidia.com/cuda/wsl-user-guide/index.html) · [PyTorch 官方安装选择器](https://pytorch.org/get-started/locally/) · [Python 隔离环境](https://docs.python.org/3/library/venv.html) · [模型缓存配置](https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables)
 

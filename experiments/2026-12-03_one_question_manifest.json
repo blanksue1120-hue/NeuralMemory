@@ -1,0 +1,53 @@
+{
+  "runs": [
+    {
+      "run": "one-question-01",
+      "files": 12,
+      "bytes": 524424,
+      "tree_sha256": "564cdb3d991ea33ee2faef4e136adf9098ad67f063f8212325e39498cfcb6caf",
+      "script": "one_question_trial",
+      "script_sha256": "56066b7a7b732adf27c3f9da60990e36d8af4f3fbbabae862c6353f479a1978e",
+      "report": "2026-12-02_one_question.md",
+      "report_sha256": "abda2cefd044e0a824ede542c83a34cf50de17991974640139507cc99eb9d113",
+      "protocol_sha256": "9001881d25596cd46a35ae1f0aacf166e76b119ce1f144ede14803024d98bcee",
+      "result_sha256": "73164c487033e2d425d039b6440d7f4be3246b7f1369291748b7bacf61e12626"
+    },
+    {
+      "run": "free-one-question-01",
+      "files": 18,
+      "bytes": 487107,
+      "tree_sha256": "fbfbe03be80fda52f64e55b248406031d38a64d18f15e12f398247341e07c7bf",
+      "script": "free_one_question_trial",
+      "script_sha256": "4bf9a1d7bdfae16ba2c3f9e2e9fab4e87e85da5af6b3b0e7c743dab180d60f2a",
+      "report": "2026-12-02_free_one_question.md",
+      "report_sha256": "e2bad26902fb5e7d51f8c2ff805575486b375adfff1509275230f970b1f88a32",
+      "protocol_sha256": "ae97b5f9d690942ca87dc49fd89e57e3eb7dfb7b546b062e0e1cbaf15806c2e8",
+      "result_sha256": "aad993080ca39b658f86dd1452280f028dd54dcd9252713a28da937a38c4af27"
+    },
+    {
+      "run": "question-gap-01",
+      "files": 13,
+      "bytes": 635016,
+      "tree_sha256": "5becc1fdadde288164cffd2fe5792e723febd68262318e1bac1d7b4e1a8ea877",
+      "script": "question_gap_trial",
+      "script_sha256": "1ed038c6e2a18437d59063cff659f389036536a5b022acebc455a96cd0c66d13",
+      "report": "2026-12-02_question_gap.md",
+      "report_sha256": "21654ca618d2ec43e169a2f88f6f7d3ec96aef529838625cfc29db500daba5b7",
+      "protocol_sha256": "a13f7f63521cdad46b31f88e62bdc0dea29909bc665c093f110eb318a2f9b263",
+      "result_sha256": "c7d169d6625921648a6483a07dcfe87f2a51cc3c3e34bdff5d3a56a9042a48b7"
+    },
+    {
+      "run": "learned-one-question-02",
+      "files": 42,
+      "bytes": 1191620,
+      "tree_sha256": "778c5e2f0544a4cdfe8c703c37ed13bb753c3ee30878d4b2501e7f47fe5060ea",
+      "script": "learned_one_question_trial",
+      "script_sha256": "7b303499da355074d62ebbde22a88e9b8dbdeb0d254b962f7de9edb682292537",
+      "report": "2026-12-03_learned_one_question.md",
+      "report_sha256": "c33a820f77d6c4cadbd9261be211b5063954a823db7ef077797768588ac5cf5b",
+      "protocol_sha256": "f5e9a2c5b05663c489d9e2b32fbf62be61453711c0df83c83ff88739ebf86fd7",
+      "result_sha256": "d7fd0e52480e360c57695145f89e533745b9242c9bc7bf3c8ddb688ad1e8d680"
+    }
+  ],
+  "audit_sha256": "1e71620755a6572545cb86dba1a6c47bb9586f73ed1fba9ddbf10a208461c824"
+}

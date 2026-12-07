@@ -1,0 +1,6 @@
+# Experiment manifests hash these files as bytes, including their original line endings.
+/tools/*.py -text
+/experiments/**/*.json -text
+/deployments/Qwen3-1.7B/*.py -text
+/deployments/Qwen3-1.7B/*.json -text
+/deployments/Qwen3-1.7B/MODEL_SHA256SUMS.txt -text

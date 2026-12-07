@@ -56,3 +56,10 @@
 | 2026-11-29 | 上述论文、实现与模型发布页 | 完成索引、类别与来源身份核验。本机复现数为 0。 | 精读 MemoryLLM 的写/读通路；用 E00 的四种条件重画其信息流，列出哪些对照可直接迁移。 |
 
 新增条目时留下作者或组织、官方入口、论文版本/代码 commit、许可与检查日期、复现状态及对应实验号。仓库自报的能力或分数注明任务、样本量、基线和版本；无法追溯时只保留为线索。
+
+## 自主澄清与提问时机 · 2026-12-03
+
+| 论文及来源身份 | 与本项目的对应关系 | 核验与边界 |
+| --- | --- | --- |
+| Zhang、Knox、Choi，*Modeling Future Conversation Turns to Teach LLMs to Ask Clarifying Questions*，ICLR 2025。[作者论文 v2](https://arxiv.org/abs/2410.13788v2) | 用模拟的后续对话结果构造训练偏好，可参考其同时评价问与不问的做法。 | 来源核验为作者摘要与版本信息，未复现。下一步把开放域问答的效用换成本项目的正确更正、错误覆盖和澄清成本。 |
+| Zhang、Choi，*Clarify When Necessary: Resolving Ambiguity Through Interaction with LMs*，Findings of NAACL 2025。[ACL 论文页](https://aclanthology.org/2025.findings-naacl.306/) | 可参考何时澄清的独立评估，以及自然请求存在多种解释时如何计算提问价值。 | 来源核验为出版方摘要，未复现。项目需要额外检验对方也不知道时能否保持待核。 |
