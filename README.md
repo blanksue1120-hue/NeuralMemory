@@ -43,3 +43,6 @@ Set-Location 'D:\LLM_Workspace\Qwen3-1.7B'
 
 - **项目记忆与交接**：[PROJECT_MEMORY.md](PROJECT_MEMORY.md) · [跨模型共同记忆](../ResearchHub/PROJECT_MEMORY.md) · [双模型进展](../ResearchHub/RESEARCH_PROGRESS.md)
 - **首轮神经记忆复现（2026-12-10，已通过只读审计 `AUDIT_OK`）**：[1.7B-01 · 单状态 `memkv`（`single_qread_ai`）独立复现与冷启动审计](experiments/2026-12-10_memkv_single_qread_ai_repro.md)（脚本：[memkv_repro.py](tools/memkv_repro.py) · [audit_memkv_repro.py](tools/audit_memkv_repro.py)）
+- **流式自然语言神经记忆与行为塑形（2026-12-10，均通过只读审计 `AUDIT_OK`）**：
+  - [1.7B-02 · 流式经历累积、真假反转与偶发异常抗扰](experiments/2026-12-10_memkv_stream_behavior.md)（脚本：[memkv_stream_behavior.py](tools/memkv_stream_behavior.py) · [audit_memkv_stream_behavior.py](tools/audit_memkv_stream_behavior.py)）
+  - [1.7B-02b · 右填充反侧信道修复、12 模板多样性复验与开放域盲测](experiments/2026-12-10_memkv_stream_behavior_02b.md)（脚本：[memkv_stream_behavior_02b.py](tools/memkv_stream_behavior_02b.py) · [audit_memkv_stream_behavior_02b.py](tools/audit_memkv_stream_behavior_02b.py)）
