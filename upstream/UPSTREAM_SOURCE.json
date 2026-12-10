@@ -1,0 +1,56 @@
+﻿{
+    "repo":  "https://github.com/xiaol/Multi-state-RWKV-online-memory",
+    "commit":  "fdfbf2164068df0ff34f8c1b5a431cbc10105628",
+    "license_file":  "not_found",
+    "fetched_utc":  "2026-12-10T04:51:06.4633451Z",
+    "files":  [
+                  {
+                      "file":  "memkv.py",
+                      "bytes":  22870,
+                      "sha256":  "c0fecaef33dd6ec3832e2d13086285af6b3c47dc74a05e7d88f28192fbb8d9fe",
+                      "url":  "https://raw.githubusercontent.com/xiaol/Multi-state-RWKV-online-memory/fdfbf2164068df0ff34f8c1b5a431cbc10105628/experiments/write_clear_read/memkv.py"
+                  },
+                  {
+                      "file":  "train.py",
+                      "bytes":  18813,
+                      "sha256":  "8288200d8471bb157b490727a096aa698bf5e15ea4eca6e8fbbcdfba04293f73",
+                      "url":  "https://raw.githubusercontent.com/xiaol/Multi-state-RWKV-online-memory/fdfbf2164068df0ff34f8c1b5a431cbc10105628/experiments/write_clear_read/train.py"
+                  },
+                  {
+                      "file":  "data.py",
+                      "bytes":  6849,
+                      "sha256":  "542877e5be983a5394af8db07d59238468b4428e877d3ae78218cff03ce39379",
+                      "url":  "https://raw.githubusercontent.com/xiaol/Multi-state-RWKV-online-memory/fdfbf2164068df0ff34f8c1b5a431cbc10105628/experiments/write_clear_read/data.py"
+                  },
+                  {
+                      "file":  "README.md",
+                      "bytes":  6272,
+                      "sha256":  "4e27e51dd35f9123cca8aaf2898e9e04470583eb53e6c2c25cb000ce721ab363",
+                      "url":  "https://raw.githubusercontent.com/xiaol/Multi-state-RWKV-online-memory/fdfbf2164068df0ff34f8c1b5a431cbc10105628/experiments/write_clear_read/README.md"
+                  },
+                  {
+                      "file":  "FINDINGS.md",
+                      "bytes":  6144,
+                      "sha256":  "f47240d66cdee6b84b2b6862f3ceb96a8da529857340891f4521779e5a361094",
+                      "url":  "https://raw.githubusercontent.com/xiaol/Multi-state-RWKV-online-memory/fdfbf2164068df0ff34f8c1b5a431cbc10105628/experiments/write_clear_read/FINDINGS.md"
+                  },
+                  {
+                      "file":  "RESULTS.md",
+                      "bytes":  13162,
+                      "sha256":  "a962043591ec5bd156de460db33fb49b7ad031ed625db32984c4208d9e20dd02",
+                      "url":  "https://raw.githubusercontent.com/xiaol/Multi-state-RWKV-online-memory/fdfbf2164068df0ff34f8c1b5a431cbc10105628/experiments/write_clear_read/RESULTS.md"
+                  },
+                  {
+                      "file":  "run_qwen.sh",
+                      "bytes":  937,
+                      "sha256":  "c05f758ca3811647418858ebbdd0e6ac91f294427c88760c210ad3f939b0f414",
+                      "url":  "https://raw.githubusercontent.com/xiaol/Multi-state-RWKV-online-memory/fdfbf2164068df0ff34f8c1b5a431cbc10105628/experiments/write_clear_read/run_qwen.sh"
+                  },
+                  {
+                      "file":  "upstream_qwen1p7b_k8_single_qread_ai_result.json",
+                      "bytes":  44076,
+                      "sha256":  "136f38a359b0f87c2070707824080090fd8562d6a1569002e77905fdd82d3818",
+                      "url":  "https://raw.githubusercontent.com/xiaol/Multi-state-RWKV-online-memory/fdfbf2164068df0ff34f8c1b5a431cbc10105628/experiments/write_clear_read/runs/qwen1p7b_k8_single_qread_ai/result.json"
+                  }
+              ]
+}

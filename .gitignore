@@ -1,0 +1,28 @@
+# Local credentials and machine-local files
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Environments, caches, bytecode and temporary dirs
+.venv/
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+tempdir/
+
+# Model weights, checkpoints, training/eval runs and large binaries
+model/
+models/
+runs/
+experiments/runs/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.gguf
+*.ckpt
+*.parquet
+*.log
