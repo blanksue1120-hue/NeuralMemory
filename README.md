@@ -50,3 +50,5 @@ Set-Location 'D:\LLM_Workspace\Qwen3-1.7B'
   - [1.7B-03 · 训练 80 字节滚动工作记忆便签 LoRA vs `memkv` 与双轨融合](experiments/2026-12-10_learned_80b_note_03.md)（脚本：[learned_80b_note_03.py](tools/learned_80b_note_03.py) · [audit_learned_80b_note_03.py](tools/audit_learned_80b_note_03.py)）
   - [1.7B-03b · 去模板化统一开放 80B 便签写手与零重叠自由口语盲测](experiments/2026-12-10_learned_80b_note_03b.md)（脚本：[learned_80b_note_03b.py](tools/learned_80b_note_03b.py) · [audit_learned_80b_note_03b.py](tools/audit_learned_80b_note_03b.py)）
   - [1.7B-04 · 规则内化超短指令、1-Token 早停、块级刷新与防残词整词浓缩（路线 B）](experiments/2026-12-11_learned_80b_note_04.md)（脚本：[learned_80b_note_04.py](tools/learned_80b_note_04.py) · [audit_learned_80b_note_04.py](tools/audit_learned_80b_note_04.py)）
+- **读端双轨动态门控与拒答探针（2026-12-11，已通过只读审计 `AUDIT_OK`）**：
+  - [1.7B-05 · 路线 A2 读端三大家族动态门控对照、跨写手 `03b` 零重训迁移与双轨缺失拒答探针](experiments/2026-12-11_dual_read_gate_05.md)（脚本：[dual_read_gate_05.py](tools/dual_read_gate_05.py) · [audit_dual_read_gate_05.py](tools/audit_dual_read_gate_05.py)）
