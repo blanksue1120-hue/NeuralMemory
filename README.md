@@ -46,5 +46,6 @@ Set-Location 'D:\LLM_Workspace\Qwen3-1.7B'
 - **流式自然语言神经记忆与行为塑形（2026-12-10，均通过只读审计 `AUDIT_OK`）**：
   - [1.7B-02 · 流式经历累积、真假反转与偶发异常抗扰](experiments/2026-12-10_memkv_stream_behavior.md)（脚本：[memkv_stream_behavior.py](tools/memkv_stream_behavior.py) · [audit_memkv_stream_behavior.py](tools/audit_memkv_stream_behavior.py)）
   - [1.7B-02b · 右填充反侧信道修复、12 模板多样性复验与开放域盲测](experiments/2026-12-10_memkv_stream_behavior_02b.md)（脚本：[memkv_stream_behavior_02b.py](tools/memkv_stream_behavior_02b.py) · [audit_memkv_stream_behavior_02b.py](tools/audit_memkv_stream_behavior_02b.py)）
-- **训练极短显式便签与双轨互补对照（2026-12-10，已通过只读审计 `AUDIT_OK`）**：
+- **训练极短显式便签与双轨互补对照（2026-12-10，均通过只读审计 `AUDIT_OK`）**：
   - [1.7B-03 · 训练 80 字节滚动工作记忆便签 LoRA vs `memkv` 与双轨融合](experiments/2026-12-10_learned_80b_note_03.md)（脚本：[learned_80b_note_03.py](tools/learned_80b_note_03.py) · [audit_learned_80b_note_03.py](tools/audit_learned_80b_note_03.py)）
+  - [1.7B-03b · 去模板化统一开放 80B 便签写手与零重叠自由口语盲测](experiments/2026-12-10_learned_80b_note_03b.md)（脚本：[learned_80b_note_03b.py](tools/learned_80b_note_03b.py) · [audit_learned_80b_note_03b.py](tools/audit_learned_80b_note_03b.py)）
