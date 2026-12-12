@@ -53,3 +53,5 @@ Set-Location 'D:\LLM_Workspace\Qwen3-1.7B'
 - **读端双轨动态门控与拒答探针（2026-12-11，已通过只读审计 `AUDIT_OK`）**：
   - [1.7B-05 · 路线 A2 读端三大家族动态门控对照、跨写手 `03b` 零重训迁移与双轨缺失拒答探针](experiments/2026-12-11_dual_read_gate_05.md)（脚本：[dual_read_gate_05.py](tools/dual_read_gate_05.py) · [audit_dual_read_gate_05.py](tools/audit_dual_read_gate_05.py)）
   - [1.7B-06 · 切入点 3 对称双轨自信门控、切后安全阀与主动澄清追问写回冷读闭环](experiments/2026-12-11_active_clarify_loop_06.md)（脚本：[active_clarify_loop_06.py](tools/active_clarify_loop_06.py) · [audit_active_clarify_loop_06.py](tools/audit_active_clarify_loop_06.py)）
+- **零重训困难压力迁移测试（2026-12-11，已通过只读审计 `AUDIT_OK`）**：
+  - [1.7B-07 · 全冻结零重训五维困难压力迁移测试（`S1–S5`）与失效机理逐维解剖](experiments/2026-12-11_stress_transfer_07.md)（脚本：[stress_transfer_07.py](tools/stress_transfer_07.py) · [audit_stress_transfer_07.py](tools/audit_stress_transfer_07.py)）
