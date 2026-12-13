@@ -56,6 +56,7 @@ Set-Location 'D:\LLM_Workspace\Qwen3-1.7B'
 - **零重训困难压力迁移测试与 V5 写手因果除虫（2026-12-11 至 2026-12-12，均通过只读审计 `AUDIT_OK`）**：
   - [1.7B-07 · 全冻结零重训五维困难压力迁移测试（`S1–S5`）与失效机理逐维解剖](experiments/2026-12-11_stress_transfer_07.md)（脚本：[stress_transfer_07.py](tools/stress_transfer_07.py) · [audit_stress_transfer_07.py](tools/audit_stress_transfer_07.py)）
   - [1.7B-08 · V5 纯 80 字节极速写手、三方因果除虫消融与多场景 80B 物理墙证明](experiments/2026-12-12_learned_80b_note_08.md)（脚本：[learned_80b_note_08.py](tools/learned_80b_note_08.py) · [audit_learned_80b_note_08.py](tools/audit_learned_80b_note_08.py)）
-- **路线 A1 场景/时期显式路由多槽架构、三分支 PK 与路由器加固（2026-12-12，均通过只读审计 `AUDIT_OK`）**：
+- **路线 A1 场景/时期显式路由多槽架构、路由器加固与多槽交互追问闭环（2026-12-12 至 2026-12-13，均通过只读审计 `AUDIT_OK`）**：
   - [1.7B-09 · “三个张伟”显式路由多槽记忆架构（多槽便签 vs 多槽 `memkv` vs 槽内双轨）与 V5.1 历史新高](experiments/2026-12-12_multislot_route_a1_09.md)（脚本：[multislot_route_a1_09.py](tools/multislot_route_a1_09.py) · [audit_multislot_route_a1_09.py](tools/audit_multislot_route_a1_09.py)）
   - [1.7B-09b · `SlotRouter v2` 单变量加固与全 16 考场无 Oracle 端到端反超开卷](experiments/2026-12-12_router_hardening_09b.md)（脚本：[router_hardening_09b.py](tools/router_hardening_09b.py) · [audit_router_hardening_09b.py](tools/audit_router_hardening_09b.py)）
+  - [1.7B-10 · 最小充分追问器 `ClarifyLoRA` 与多槽三路盲冷读交互闭环](experiments/2026-12-13_clarify_loop_10.md)（脚本：[clarify_loop_10.py](tools/clarify_loop_10.py) · [audit_clarify_loop_10.py](tools/audit_clarify_loop_10.py)）
