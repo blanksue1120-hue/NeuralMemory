@@ -11,6 +11,7 @@ LLM_Workspace/
 
 | 研究入口 | 内容 |
 | --- | --- |
+| [**阶段性里程碑架构总论**](MILESTONE_1_7B_ARCHITECTURE_SUMMARY.md) | 架构全貌、信息传递链路、与神经记忆的共通性、横向优势对比及当前短板 |
 | [共同项目记忆](PROJECT_MEMORY.md) | 目标、假设、证据边界、模型分工和开放问题 |
 | [共同研究进度](RESEARCH_PROGRESS.md) | 里程碑及下一阶段 |
 | [研究决策](RESEARCH_DECISIONS.md) | 已确认、暂定和已废弃的决定及复评条件 |
