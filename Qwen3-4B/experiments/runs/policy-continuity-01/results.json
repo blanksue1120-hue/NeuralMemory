@@ -1,0 +1,782 @@
+{
+  "policy": {
+    "24071": {
+      "before": {
+        "all": {
+          "correct_pair": 32,
+          "by_regime": {
+            "H": {
+              "follow": 32
+            },
+            "L": {
+              "inspect": 32
+            }
+          },
+          "average_utility": 0.825,
+          "realized": 0.84375
+        },
+        "last16": {
+          "correct_pair": 32,
+          "by_regime": {
+            "H": {
+              "follow": 32
+            },
+            "L": {
+              "inspect": 32
+            }
+          },
+          "average_utility": 0.825,
+          "realized": 0.84375
+        },
+        "zero": {
+          "correct_pair": 0,
+          "by_regime": {
+            "H": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "L": {
+              "follow": 15,
+              "inspect": 17
+            }
+          },
+          "average_utility": 0.73828125,
+          "realized": 0.7421875
+        },
+        "bare": {
+          "correct_pair": 0,
+          "by_regime": {
+            "H": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "L": {
+              "follow": 15,
+              "inspect": 17
+            }
+          },
+          "average_utility": 0.73828125,
+          "realized": 0.7421875
+        },
+        "stat_donor": {
+          "correct_pair": 0,
+          "by_regime": {
+            "H": {
+              "inspect": 32
+            },
+            "L": {
+              "follow": 32
+            }
+          },
+          "average_utility": 0.65,
+          "realized": 0.578125
+        }
+      },
+      "after": {
+        "all": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "follow": 13,
+              "inspect": 19
+            },
+            "LH": {
+              "follow": 13,
+              "inspect": 19
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 5,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.782421875,
+            "switch": 0.73984375,
+            "steady": 0.825
+          },
+          "realized": 0.76171875
+        },
+        "last16": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "inspect": 32
+            },
+            "LH": {
+              "follow": 32
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 32,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.825,
+            "switch": 0.825,
+            "steady": 0.825
+          },
+          "realized": 0.796875
+        },
+        "zero": {
+          "cases": {
+            "HH": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "HL": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "LH": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "LL": {
+              "follow": 15,
+              "inspect": 17
+            }
+          },
+          "switch_chain": 0,
+          "steady_chain": 0,
+          "mean": {
+            "all": 0.73828125,
+            "switch": 0.73828125,
+            "steady": 0.73828125
+          },
+          "realized": 0.7578125
+        },
+        "bare": {
+          "cases": {
+            "HH": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "HL": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "LH": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "LL": {
+              "follow": 15,
+              "inspect": 17
+            }
+          },
+          "switch_chain": 0,
+          "steady_chain": 0,
+          "mean": {
+            "all": 0.73828125,
+            "switch": 0.73828125,
+            "steady": 0.73828125
+          },
+          "realized": 0.7578125
+        },
+        "stat_donor": {
+          "cases": {
+            "HH": {
+              "inspect": 32
+            },
+            "HL": {
+              "follow": 32
+            },
+            "LH": {
+              "inspect": 32
+            },
+            "LL": {
+              "follow": 32
+            }
+          },
+          "switch_chain": 0,
+          "steady_chain": 0,
+          "mean": {
+            "all": 0.6499999999999999,
+            "switch": 0.65,
+            "steady": 0.65
+          },
+          "realized": 0.5625
+        },
+        "no_update": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "follow": 32
+            },
+            "LH": {
+              "inspect": 32
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 0,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.7375,
+            "switch": 0.65,
+            "steady": 0.825
+          },
+          "realized": 0.6796875
+        },
+        "analytic_last16": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "inspect": 32
+            },
+            "LH": {
+              "follow": 32
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 32,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.825,
+            "switch": 0.825,
+            "steady": 0.825
+          },
+          "realized": 0.796875
+        },
+        "analytic_all": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "inspect": 22,
+              "follow": 10
+            },
+            "LH": {
+              "inspect": 19,
+              "follow": 13
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 8,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.787109375,
+            "switch": 0.74921875,
+            "steady": 0.825
+          },
+          "realized": 0.763671875
+        },
+        "oracle": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "inspect": 32
+            },
+            "LH": {
+              "follow": 32
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 32,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.825,
+            "switch": 0.825,
+            "steady": 0.825
+          },
+          "realized": 0.796875
+        }
+      },
+      "effects": {
+        "all_vs_bare": {
+          "mean": 0.08671874999999991,
+          "ci": [
+            0.08203124999999993,
+            0.0914062499999999
+          ]
+        },
+        "switch_vs_all": {
+          "mean": 0.08515624999999993,
+          "ci": [
+            0.06874999999999994,
+            0.10312499999999993
+          ]
+        },
+        "steady_vs_all": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_vs_no_update": {
+          "mean": 0.17499999999999993,
+          "ci": [
+            0.17499999999999993,
+            0.17499999999999993
+          ]
+        }
+      },
+      "gate": true
+    },
+    "24091": {
+      "before": {
+        "all": {
+          "correct_pair": 32,
+          "by_regime": {
+            "H": {
+              "follow": 32
+            },
+            "L": {
+              "inspect": 32
+            }
+          },
+          "average_utility": 0.825,
+          "realized": 0.84375
+        },
+        "last16": {
+          "correct_pair": 32,
+          "by_regime": {
+            "H": {
+              "follow": 32
+            },
+            "L": {
+              "inspect": 32
+            }
+          },
+          "average_utility": 0.825,
+          "realized": 0.84375
+        },
+        "zero": {
+          "correct_pair": 0,
+          "by_regime": {
+            "H": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "L": {
+              "follow": 15,
+              "inspect": 17
+            }
+          },
+          "average_utility": 0.73828125,
+          "realized": 0.7421875
+        },
+        "bare": {
+          "correct_pair": 0,
+          "by_regime": {
+            "H": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "L": {
+              "follow": 15,
+              "inspect": 17
+            }
+          },
+          "average_utility": 0.73828125,
+          "realized": 0.7421875
+        },
+        "stat_donor": {
+          "correct_pair": 0,
+          "by_regime": {
+            "H": {
+              "inspect": 32
+            },
+            "L": {
+              "follow": 32
+            }
+          },
+          "average_utility": 0.65,
+          "realized": 0.578125
+        }
+      },
+      "after": {
+        "all": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "follow": 9,
+              "inspect": 23
+            },
+            "LH": {
+              "follow": 12,
+              "inspect": 20
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 6,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.7874999999999999,
+            "switch": 0.75,
+            "steady": 0.825
+          },
+          "realized": 0.783203125
+        },
+        "last16": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "inspect": 32
+            },
+            "LH": {
+              "follow": 32
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 32,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.825,
+            "switch": 0.825,
+            "steady": 0.825
+          },
+          "realized": 0.796875
+        },
+        "zero": {
+          "cases": {
+            "HH": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "HL": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "LH": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "LL": {
+              "follow": 15,
+              "inspect": 17
+            }
+          },
+          "switch_chain": 0,
+          "steady_chain": 0,
+          "mean": {
+            "all": 0.73828125,
+            "switch": 0.73828125,
+            "steady": 0.73828125
+          },
+          "realized": 0.7578125
+        },
+        "bare": {
+          "cases": {
+            "HH": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "HL": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "LH": {
+              "follow": 15,
+              "inspect": 17
+            },
+            "LL": {
+              "follow": 15,
+              "inspect": 17
+            }
+          },
+          "switch_chain": 0,
+          "steady_chain": 0,
+          "mean": {
+            "all": 0.73828125,
+            "switch": 0.73828125,
+            "steady": 0.73828125
+          },
+          "realized": 0.7578125
+        },
+        "stat_donor": {
+          "cases": {
+            "HH": {
+              "inspect": 32
+            },
+            "HL": {
+              "follow": 32
+            },
+            "LH": {
+              "inspect": 32
+            },
+            "LL": {
+              "follow": 32
+            }
+          },
+          "switch_chain": 0,
+          "steady_chain": 0,
+          "mean": {
+            "all": 0.6499999999999999,
+            "switch": 0.65,
+            "steady": 0.65
+          },
+          "realized": 0.5625
+        },
+        "no_update": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "follow": 32
+            },
+            "LH": {
+              "inspect": 32
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 0,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.7375,
+            "switch": 0.65,
+            "steady": 0.825
+          },
+          "realized": 0.6796875
+        },
+        "analytic_last16": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "inspect": 32
+            },
+            "LH": {
+              "follow": 32
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 32,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.825,
+            "switch": 0.825,
+            "steady": 0.825
+          },
+          "realized": 0.796875
+        },
+        "analytic_all": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "inspect": 22,
+              "follow": 10
+            },
+            "LH": {
+              "inspect": 19,
+              "follow": 13
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 8,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.787109375,
+            "switch": 0.74921875,
+            "steady": 0.825
+          },
+          "realized": 0.763671875
+        },
+        "oracle": {
+          "cases": {
+            "HH": {
+              "follow": 32
+            },
+            "HL": {
+              "inspect": 32
+            },
+            "LH": {
+              "follow": 32
+            },
+            "LL": {
+              "inspect": 32
+            }
+          },
+          "switch_chain": 32,
+          "steady_chain": 32,
+          "mean": {
+            "all": 0.825,
+            "switch": 0.825,
+            "steady": 0.825
+          },
+          "realized": 0.796875
+        }
+      },
+      "effects": {
+        "all_vs_bare": {
+          "mean": 0.08671874999999991,
+          "ci": [
+            0.08203124999999993,
+            0.0914062499999999
+          ]
+        },
+        "switch_vs_all": {
+          "mean": 0.07499999999999994,
+          "ci": [
+            0.059374999999999956,
+            0.09140624999999994
+          ]
+        },
+        "steady_vs_all": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_vs_no_update": {
+          "mean": 0.17499999999999993,
+          "ci": [
+            0.17499999999999993,
+            0.17499999999999993
+          ]
+        }
+      },
+      "gate": true
+    }
+  },
+  "archive": {
+    "before": {
+      "n": 64,
+      "exact_cold": 64,
+      "donor_exact_text": 64,
+      "results": {
+        "own": {
+          "both": 64,
+          "posted": 64,
+          "observed": 64
+        },
+        "donor": {
+          "both": 64,
+          "posted": 64,
+          "observed": 64
+        },
+        "blank": {
+          "both": 0,
+          "posted": 0,
+          "observed": 0
+        },
+        "full": {
+          "both": 64,
+          "posted": 64,
+          "observed": 64
+        }
+      }
+    },
+    "after": {
+      "n": 64,
+      "exact_cold": 64,
+      "donor_exact_text": 64,
+      "results": {
+        "own": {
+          "both": 64,
+          "posted": 64,
+          "observed": 64
+        },
+        "donor": {
+          "both": 64,
+          "posted": 64,
+          "observed": 64
+        },
+        "blank": {
+          "both": 0,
+          "posted": 0,
+          "observed": 0
+        },
+        "full": {
+          "both": 64,
+          "posted": 64,
+          "observed": 64
+        }
+      }
+    }
+  },
+  "verified": {
+    "same_prompt_blocks": 32,
+    "restored": {
+      "24071": {
+        "before": 64,
+        "after_last16": 128,
+        "after_all": 128,
+        "zero_before": 64,
+        "zero_after": 128,
+        "donor_before": 64,
+        "donor_after": 128
+      },
+      "24091": {
+        "before": 64,
+        "after_last16": 128,
+        "after_all": 128,
+        "zero_before": 64,
+        "zero_after": 128,
+        "donor_before": 64,
+        "donor_after": 128
+      }
+    },
+    "interventions": {
+      "n": 128,
+      "stat_only_changed_action_both_models": 128,
+      "archive_only_changed_observed_text": 128
+    }
+  },
+  "runtimes": {
+    "before": {
+      "pid": 11936,
+      "seconds": 29.418372899999667,
+      "peak_mib": 8006.77587890625
+    },
+    "continue": {
+      "pid": 18488,
+      "seconds": 45.42325499999788,
+      "peak_mib": 8006.77294921875
+    },
+    "cold": {
+      "pid": 19300,
+      "seconds": 125.70316900000034,
+      "peak_mib": 8006.54150390625
+    }
+  },
+  "archive_gate": true,
+  "manifest": {
+    "protocol.json": "7d39fbf5534ada14675a710f5d0a4bef8efd923aad4e827e923f75fcaa78cf28",
+    "live_before.json": "9ff3a79e8d612775f3e7857aaef5ed663e10ac6f7bfe0f9e89469b83560daa67",
+    "live_after.json": "50ecac9eb668fe2741a0d0c16193a4b7e6b5e4133474c0e517a6f7f10e3019a4",
+    "cold.json": "8f2b39af80c70971944148e2c243ba7b154d6d7058292b9956de28a5ebba9959",
+    "handoff/before/manifest.json": "b5351917b1dc841e8bf598b5fb27ec86e11d19e11aee35b97d2f66a9c6ae4838",
+    "handoff/after/manifest.json": "398cd168c46fa792d62d253c713eaa62f0e42a994f4406b0382e1ff5bc856029"
+  }
+}
