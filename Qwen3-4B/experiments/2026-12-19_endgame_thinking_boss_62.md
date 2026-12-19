@@ -144,3 +144,16 @@
 - **封存产物目录**：
   - `D:\LLM_Workspace\Qwen3-4B\experiments\runs\4B-62-full`（`1.575 GiB`，前 4 阶段封存链终端 `eval_diag_en.manifest.json` SHA `637e6fb3...`）
   - `D:\LLM_Workspace\Qwen3-4B\experiments\runs\4B-62-final`（`0.002 GiB`，只读续完与总分终端 `score.manifest.json` SHA `827f44ae...`）
+
+---
+
+## 5. Astra 独立只读复核增补（2026-12-19，来源核验 · 机器重算）
+
+> 详见独立评审里程碑总论 [MILESTONE_4B_STAGE_C1_AND_ASTRA_REVIEW.md](../../ResearchHub/MILESTONE_4B_STAGE_C1_AND_ASTRA_REVIEW.md)（Astra `gpt-6.3-astra / high`，独立只读会话 `thread_id = 01a28e25-c509-7a21-b8a5-1eb0dbe9e79c`）。
+
+1. **修正战区 2“具名槽 100% 免疫”表述（发现静默虚假记忆污染）**：复查 `4B-62-full/cold_input/noisy_slots.json` 发现，8K 档 `S2` 有 **8 条轨迹**因无关体育杂聊含“同事”二字（*“这么强的吗？我记得我同事说他好像打赢了刘昕啊！”*）误入 `剧团同事` 槽，写手将原便签篡改为 `荀芷 反馈:长期准确;刘昕 成就:击败荀芷`。尽管目标考题未掉分（`66.7%`），但持久状态已出现隐性错绑污染，成为 Stage 2 **提交前防错绑保护**的直接靶标。
+2. **明确默认槽 4K/8K 崩盘的读路径事实（`48/48 REVERT_NOTE`）**：复查 `S5` 与 `C_OPEN_KD_REAL` 在 4K/8K 档全部 48 次读取，实际均走 `REVERT_NOTE`（`ANSWER_MEMKV = 0/48`）；因此尚不能直接断定 `memkv` 信息已归零，留待 `4B-63A` 通过强制 `Mem-only / Donor / Δ_mem` 拆解归因。
+3. **补齐任务组成、配对计时与生命周期成本核验**：
+   - 战区 1 16 封存库中 `suite_a + habit_matched_count` 占 `51.54%`，剔除后其余 880 题上 `NM 91.02%` vs `原文关 96.82%` vs `原文开 97.39%`；`NM` 独赢的 81 题中有 62 题来自原文思考 1,024-tok 截断；
+   - 战区 2 原文 `batch=1` 计时仅覆盖前 16 题（`12 S2 + 4 A1`），严格配对同 16 题后 `NM` 8K 读延迟 `p50 = 405 ms`（快原文关 `10.2×`、快原文开 `96×`）；8K 平均 263 轮批量摊销写入总算力约 `27.2 s`（含路由+便签+`memkv` 三步），后续在 `4B-63B` 补测真实单用户 `batch=1` 写速并按全生命周期成本 $C_{\mathrm{life}}$ 核算；
+   - 明确口径：战区 1 `C_OPEN` 沿用 `4B-60b` 纯显式轨、战区 4 沿用 `4B-60` 英文 `240B` 显式轨、冷验 `max_abs=0.0` 为离散字段一致校验结果；并记录单槽 6 层 BF16 `memkv` 体积约 `6 MiB`（263 份去重状态合计 `1.54 GiB`），以及 `4B-61b` 严格四重联合闭环指标 **`136/174（78.16%）`**。

@@ -13,7 +13,9 @@ NeuralMemory/
 
 ## Quick Entry Points
 
-- **Architecture Milestone Overview**: [ResearchHub/MILESTONE_1_7B_ARCHITECTURE_SUMMARY.md](ResearchHub/MILESTONE_1_7B_ARCHITECTURE_SUMMARY.md)
+- **Architecture Milestone Overviews**:
+  - Stage 1 (1.7B Mechanism & Hybrid Stack): [ResearchHub/MILESTONE_1_7B_ARCHITECTURE_SUMMARY.md](ResearchHub/MILESTONE_1_7B_ARCHITECTURE_SUMMARY.md)
+  - Stage C1 (4B Full Stack, Astra Independent Review & Stage 2 Charter): [ResearchHub/MILESTONE_4B_STAGE_C1_AND_ASTRA_REVIEW.md](ResearchHub/MILESTONE_4B_STAGE_C1_AND_ASTRA_REVIEW.md)
 - **Shared Research Progress**: [ResearchHub/RESEARCH_PROGRESS.md](ResearchHub/RESEARCH_PROGRESS.md)
 - **Research Decisions Log**: [ResearchHub/RESEARCH_DECISIONS.md](ResearchHub/RESEARCH_DECISIONS.md)
 - **1.7B Platform & Experiment Reports**: [Qwen3-1.7B/README.md](Qwen3-1.7B/README.md) · [Qwen3-1.7B/PROJECT_MEMORY.md](Qwen3-1.7B/PROJECT_MEMORY.md)
