@@ -639,3 +639,17 @@
    - ① **`train_wire` 拒答/反向/对调配比失衡（卡 `G7 valid_false_abstain 39.06%`、`G6 C1_reverse 73.4%/AB_swap 71.9%`、`G1` 改写/反转）**：逐案检查证实误拒题 `max_eff = 0.77–0.87` 记忆释放完全正常，纯系接线训练拒答权重偏强致冻结 4B 见到 `「经验不足」` 过度保守；
    - ② **快慢头权重偏快（卡 `G3 shock_all 84.38%` 仅差 1 题因 `unmarked_retain 31.25%`；卡 `G4 N3 pair-both 52.08%`）**：末轮偶发失误与单轮无标记异常过于容易翻转（但随后 1 轮即 `96.88%` 恢复），需在 `train_ops` 补齐单轮异常留存与末轮偶发失误压力训练；
    - ③ **无标点 11 字复合名词 `N1_role_swap = 47.5%`（卡 `G1/G2`）**：连完整原文 `full_off` 亦仅 `37.5%`，且写端仅见 16 对角色互换欠训。[完整实验报告](2026-12-24_stage2_route2_66a.md)
+
+## 66a-v2 · Stage 2 路线 II 消除采样捷径与正交双盲复测：`N1_role_swap 92.5%` 碾压原文 `+45 pp`、`G4 (N3)` 全绿、无标记冲击留存 `87.5%`，精准暴露硬提交召回断崖与非空误拒瓶口 · 2026-12-25
+
+**机器实测、来源核验与研究解释。** 落地 `66a-v2-Review`（Neon × `gpt-6.3-astra / high`）锁定的外科精修方案，严格保持 [exp_operator_66.py](../tools/exp_operator_66.py)（`88d1bb6d...`）与 [exp_operator_66a_reader.py](../tools/exp_operator_66a_reader.py)（`7a24dbf9...`）100% 零改动（条件 `Reader-v2` 升级未触发），由 `Gemini Neon (XHigh)` 子代理（`conversation://5d09168d-6a6c-4857-b1e2-0718a7d93ee4`，零 Codex MCP）新增 [stage2_route2_66a_v2.py](../tools/stage2_route2_66a_v2.py)（`54d4ddba...`）与 [audit_stage2_route2_66a_v2.py](../tools/audit_stage2_route2_66a_v2.py)（`9f1bac7d...`），在本机 RTX 5060 Ti 上跑完 7 独立 OS PID 全流程（`4B-66a-v2`, `151.74 MiB`, **`44m 00s`**, 峰值 **`8.887 GiB <= 11.5 GiB`**, `0 OOM`, `0` CU）；Neon 独立复跑只读审计输出 **`AUDIT_OK 4B-66a-v2 smoke=False phases=7 cases=1664 static_nodes_66=6648 static_nodes_reader=2726 violations=0 hot_cold=18/18 max_abs=0.0 zero_vs_bare=0.0 s0_delta=0.0 prefix=0.0 noop=0.0 macro_N1_N3=0.8055 v1_reg_macro=0.8475 gates=2/8 all_passed=False reader_v2_triggered=False peak_gib=8.887 oom=0 colab_cu=0 bootstrap=10000 seconds=0.74`**：
+
+1. **四大决定性突破（彻底洗清 `ExperienceOperator66` 复合词角色绑定疑虑）**：
+   - **`N1_role_swap` 飙至 `92.50% (37/40)`**：在严格零重叠全新主封存卷 `sealed_v2` 上正面压倒完整原文 `full_off (47.50%)` **`+45.00 pp [+25.0, +62.5], p=0.0000`**（`dev_ood_v2` 地址判别 `53.1%→93.8%`, `first_div_tok_margin +0.29→+10.72`；旧卷 `sealed_v1_reg` 零补丁亦 `47.5%→65.0%`）；
+   - **`G4 (N3)` 干净 `PASS`**：零重复问句 + 全 7 轮随机失误下达 **`85.94% (165/192)` / `pair-both 72.92%` / `unverified 100%`**（末两轮 `turn 5/6` 均胜同预算单尺度 `+8.33 pp`；`v1_reg` 升 `75.0%→88.54%`）；
+   - **单轮无标记异常留存暴涨 `+50 pp`**：`sealed_v2` 达 **`87.50% (28/32)`**（`shock_all 89.58%` PASS，胜单尺度 `+18.75 pp`），`v1_reg` `31.25%→81.25%`（`shock_all 94.79%`）；
+   - **严格同预算消融铁证多层 `L16/18/20` 优势**：同训 `1,600` 步下 `Full_v2 (80.55%)` 显著压倒 `L18_only (73.98%)` **`+6.38 pp [+4.43, +8.33], p=0.0000`**；`sealed_v1_reg` 宏平均稳步微升 **`84.40%→84.75% (+0.35 pp)`**，写 `35.6 ms`、读开销仅 `+32.4 ms`。
+2. **三项由 `diag_v1 → diag_v2` 精确解剖的剩余瓶颈（`2/8` 过：`G0 + G4 PASS`，`66b` 继续 HOLD）**：
+   - ① **`step>=60` 非可微硬提交切断 `g_write` 端到端梯度**：致 `write_commit_recall` 暴跌 **`-22 至 -31 pp`**（`N1_std 98.6%→67.4%`、`N2_drift 96.9%→70.3%`），约 25%–30% 未见自然句漏写，直接拉低 `N1_human`（`v1_reg 89.1%→76.0%`、`v2 74.5%`）与 `N2_unchanged (84.4%)`；
+   - ② **慢头过锚 + 70% 写召回拉低 4 轮反转**：`N2_drift` `pos_slow = -0.186` 拖低 `pos_score = +0.070`（`rev4 71.9%` / `v1_reg 85.9%`），致同预算 `single_timescale (82.42%)` 总体微超 `Full_v2 (80.55%)`（`p=0.83` 不显著）；
+   - ③ **读端标量接口与冻结底座强拒答/反转先验冲突**：尽管算子准 `96.4–100%`、有效触发 `98.7%`，`valid_fa` 仍在 **`42.19% (27/64)`**、`C1_reverse = 64.06%`、`true_fwd_rev_joint = 57.8%`、`true_empty_ne_joint = 53.1%`、`G1 rev4 = 8/16 (50%)`；另 `idle_ft = 3.91% (5/128)` 纯属 14 条开发闲聊阈值标偏（`th=0.050`，实际 `idle max 0.0859` vs `valid p10 0.3173` 存在 **`3.7×` 零重叠带**）。[完整实验报告](2026-12-25_stage2_route2_66a_v2.md)
