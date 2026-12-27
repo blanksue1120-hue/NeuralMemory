@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you reference this repository or its experimental findings, please cite it using the metadata below."
+type: software
+title: "NeuralMemory: Persistent Neural Cognition and Strictly Bounded Continuous Memory on Frozen Transformers"
+authors:
+  - alias: "blanksue1120-hue"
+repository-code: "https://github.com/blanksue1120-hue/NeuralMemory"
+url: "https://github.com/blanksue1120-hue/NeuralMemory"
+license: Apache-2.0
+date-released: "2026-12-27"
+keywords:
+  - neural-memory
+  - persistent-cognition
+  - frozen-transformers
+  - delta-rule
+  - continual-learning
+  - qwen3

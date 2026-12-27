@@ -187,7 +187,9 @@ The codebase and scripts use English identifiers, while the in-depth experiment 
 
 ---
 
-## Acknowledgments & Credits
+## Acknowledgments, License & Citation
 
 - Frozen foundation backbones: [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B) and [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) (Apache-2.0).
 - Reference single-state `memkv` baseline adapted for controlled comparisons in `Qwen3-1.7B/upstream/`: [xiaol/Multi-state-RWKV-online-memory](https://github.com/xiaol/Multi-state-RWKV-online-memory) (pinned commit `fdfbf2164068df0ff34f8c1b5a431cbc10105628`).
+- **License**: Released under the [Apache License 2.0](LICENSE).
+- **Citation**: Citation metadata is provided in [CITATION.cff](CITATION.cff) (or via GitHub's *Cite this repository* panel).
